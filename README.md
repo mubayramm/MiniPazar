@@ -2,18 +2,18 @@
 
 Modern e-ticaret platformu için RESTful API. Satıcılar ve müşteriler arasında ürün alışverişini sağlayan tam özellikli bir sistem.
 
-## ✨ Özellikler
+##  Özellikler
 
-- 🔐 **JWT Kimlik Doğrulama** - Güvenli token tabanlı giriş
-- 👥 **Rol Tabanlı Erişim** - Admin, Satıcı, Müşteri rolleri
-- 📦 **Ürün Yönetimi** - Satıcıların ürün eklemesi ve güncelleme
-- ✅ **Onay Sistemi** - Admin ürün onayı, satıcı doğrulama
-- 🛍️ **Alışveriş Sepeti** - Ürün ekleme, güncelleme, silme
-- 💳 **Checkout** - Sipariş oluşturma ve ödeme
-- 🔍 **Katalog** - Ürün arama ve kategori filtreleme
-- 📋 **Sipariş Yönetimi** - Müşteri ve satıcı sipariş takibi
+-  **JWT Kimlik Doğrulama** - Güvenli token tabanlı giriş
+-  **Rol Tabanlı Erişim** - Admin, Satıcı, Müşteri rolleri
+-  **Ürün Yönetimi** - Satıcıların ürün eklemesi ve güncelleme
+-  **Onay Sistemi** - Admin ürün onayı, satıcı doğrulama
+-  **Alışveriş Sepeti** - Ürün ekleme, güncelleme, silme
+-  **Checkout** - Sipariş oluşturma ve ödeme
+-  **Katalog** - Ürün arama ve kategori filtreleme
+-  **Sipariş Yönetimi** - Müşteri ve satıcı sipariş takibi
 
-## 🛠️ Teknoloji Stack
+##  Teknoloji Stack
 
 - **Framework:** ASP.NET Core 8
 - **Veritabanı:** SQL Server
@@ -22,13 +22,13 @@ Modern e-ticaret platformu için RESTful API. Satıcılar ve müşteriler arası
 - **API Dokümantasyonu:** Swagger/OpenAPI
 - **Şifreleme:** BCrypt.Net
 
-## 📋 Sistem Gereksinimleri
+##  Sistem Gereksinimleri
 
 - .NET 8.0 SDK
 - SQL Server (veya LocalDB)
 - Visual Studio 2022 / VS Code
 
-## 🚀 Kurulum
+##  Kurulum
 
 1. **Projeyi klonlayın:**
    ```bash
@@ -55,7 +55,7 @@ Modern e-ticaret platformu için RESTful API. Satıcılar ve müşteriler arası
    - Swagger UI: `https://localhost:7039/swagger`
    - HTTP Endpoint: `http://localhost:5004`
 
-## 📚 API Endpoints
+##  API Endpoints
 
 ### Kimlik Doğrulama
 - `POST /api/auth/kayit` - Kayıt ol
@@ -83,7 +83,7 @@ Modern e-ticaret platformu için RESTful API. Satıcılar ve müşteriler arası
 - `POST /api/checkout` - Sipariş oluştur
 - `GET /api/siparis/benim` - Siparişlerimi görüntüle
 
-## 🔑 Kimlik Doğrulama
+## Kimlik Doğrulama
 
 API JWT token kullanır. Giriş sonrası token alın ve isteklerde Header'da gönderin:
 
@@ -91,7 +91,7 @@ API JWT token kullanır. Giriş sonrası token alın ve isteklerde Header'da gö
 Authorization: Bearer {token}
 ```
 
-## 📝 Veritabanı Şeması
+##  Veritabanı Şeması
 
 - **Kullanicilar** - Sistem kullanıcıları
 - **Kategoriler** - Ürün kategorileri
@@ -100,7 +100,7 @@ Authorization: Bearer {token}
 - **Siparisler** - Sipariş başlıkları
 - **SiparisKalemleri** - Sipariş detayları
 
-## ⚡ Hızlı Başlangıç
+## Hızlı Başlangıç
 
 1. Admin kullanıcısı oluşturun (veritabanında manuel)
 2. Satıcı olarak kayıt olun
