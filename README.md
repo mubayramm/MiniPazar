@@ -107,16 +107,3 @@ Authorization: Bearer {token}
 3. Ürün ekleyin (onay beklenir)
 4. Admin ürünü onaylayın
 5. Müşteri olarak katalogdan ürün satın alın
-
-## 📄 Lisans
-
-MIT License
-
-## 🤝 Katkıda Bulunma
-
-Pull request'ler çerçevesinde katkıları kabul ediyoruz. Büyük değişiklikler için lütfen önce bir issue açın.
-
----
-
-**Geliştirici:** [Adınız]  
-**Son Güncelleme:** April 2026
