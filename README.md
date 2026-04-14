@@ -1,6 +1,6 @@
 # MiniPazar API
 
-Bootcamp bitirme projesi. ASP.NET Core Web API ile 
+ASP.NET Core Web API ile 
 geliştirilmiş basit bir e-ticaret backend'i.
 
 ## Kullanılan Teknolojiler
