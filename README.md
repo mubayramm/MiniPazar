@@ -1,109 +1,85 @@
-# MiniPazar 🛒
+# MiniPazar API
 
-Modern e-ticaret platformu için RESTful API. Satıcılar ve müşteriler arasında ürün alışverişini sağlayan tam özellikli bir sistem.
+Bootcamp bitirme projesi. ASP.NET Core Web API ile 
+geliştirilmiş basit bir e-ticaret backend'i.
 
-##  Özellikler
+## Kullanılan Teknolojiler
+- ASP.NET Core 8 Web API
+- SQL Server LocalDB
+- Entity Framework Core 8
+- JWT Authentication
+- BCrypt şifreleme
+- Swagger UI
 
--  **JWT Kimlik Doğrulama** - Güvenli token tabanlı giriş
--  **Rol Tabanlı Erişim** - Admin, Satıcı, Müşteri rolleri
--  **Ürün Yönetimi** - Satıcıların ürün eklemesi ve güncelleme
--  **Onay Sistemi** - Admin ürün onayı, satıcı doğrulama
--  **Alışveriş Sepeti** - Ürün ekleme, güncelleme, silme
--  **Checkout** - Sipariş oluşturma ve ödeme
--  **Katalog** - Ürün arama ve kategori filtreleme
--  **Sipariş Yönetimi** - Müşteri ve satıcı sipariş takibi
+## Kurulum
 
-##  Teknoloji Stack
+1. Projeyi klonla veya zip olarak indir
+2. Visual Studio'da aç
+3. appsettings.json içinde bağlantı dizesini kontrol et
+4. Paket Yöneticisi Konsolunda çalıştır:
+   Update-Database
+5. F5 ile başlat, Swagger otomatik açılır
 
-- **Framework:** ASP.NET Core 8
-- **Veritabanı:** SQL Server
-- **ORM:** Entity Framework Core 8
-- **Kimlik Doğrulama:** JWT Bearer
-- **API Dokümantasyonu:** Swagger/OpenAPI
-- **Şifreleme:** BCrypt.Net
+## Admin Kullanıcısı
 
-##  Sistem Gereksinimleri
+Veritabanına manuel ekle:
+- Eposta: admin@minipazar.com
+- Şifre: password (BCrypt hash)
+- Rol: Admin
+- OnayliMi: true
 
-- .NET 8.0 SDK
-- SQL Server (veya LocalDB)
-- Visual Studio 2022 / VS Code
+## Test Sırası
 
-##  Kurulum
+1. Satıcı kaydı yap
+2. Müşteri kaydı yap  
+3. Admin ile giriş yap, satıcıyı onayla
+4. Satıcı ile giriş yap, ürün ekle
+5. Admin ile ürünü onayla
+6. Müşteri ile giriş yap, sepete ekle, satın al
 
-1. **Projeyi klonlayın:**
-   ```bash
-   git clone https://github.com/kullaniciadi/MiniPazar.git
-   cd MiniPazar
-   ```
+## Örnek İstekler
 
-2. **Bağımlılıkları yükleyin:**
-   ```bash
-   dotnet restore
-   ```
+### Kayıt
+POST /api/auth/kayit
+{
+  "ad": "Ahmet",
+  "eposta": "ahmet@test.com",
+  "sifre": "Sifre123!",
+  "rol": "Musteri"
+}
 
-3. **Veritabanı migrasyonlarını çalıştırın:**
-   ```bash
-   dotnet ef database update
-   ```
+### Giriş
+POST /api/auth/giris
+{
+  "eposta": "ahmet@test.com",
+  "sifre": "Sifre123!"
+}
+Yanıt: { "token": "eyJhbG..." }
 
-4. **Uygulamayı başlatın:**
-   ```bash
-   dotnet run
-   ```
+### Ürün Listele
+GET /api/katalog
+Yanıt:
+[
+  {
+    "id": 1,
+    "ad": "iPhone 15",
+    "fiyat": 45000,
+    "stok": 10,
+    "kategori": "Elektronik"
+  }
+]
 
-5. **API'ye erişin:**
-   - Swagger UI: `https://localhost:7039/swagger`
-   - HTTP Endpoint: `http://localhost:5004`
+### Checkout
+POST /api/checkout
+Header: Authorization: Bearer {token}
+Yanıt:
+{
+  "sonuc": "Başarılı",
+  "mesaj": "Siparişiniz oluşturuldu.",
+  "siparisId": 1
+}
 
-##  API Endpoints
-
-### Kimlik Doğrulama
-- `POST /api/auth/kayit` - Kayıt ol
-- `POST /api/auth/giris` - Giriş yap
-
-### Admin
-- `GET /api/admin/satircilar` - Satıcı listesi
-- `PATCH /api/admin/satircilar/{id}` - Satıcı onayla
-- `GET /api/admin/urunler` - Onay bekleyen ürünler
-- `POST /api/admin/kategoriler` - Kategori ekle
-
-### Katalog
-- `GET /api/katalog` - Ürün listesi
-- `GET /api/katalog/{id}` - Ürün detayı
-
-### Satıcı
-- `GET /api/satici/urunler` - Satıcının ürünleri
-- `POST /api/satici/urunler` - Ürün ekle
-- `PUT /api/satici/urunler/{id}` - Ürün güncelle
-
-### Müşteri
-- `GET /api/sepet` - Sepeti görüntüle
-- `POST /api/sepet` - Sepete ürün ekle
-- `DELETE /api/sepet/{id}` - Sepetten sil
-- `POST /api/checkout` - Sipariş oluştur
-- `GET /api/siparis/benim` - Siparişlerimi görüntüle
-
-## Kimlik Doğrulama
-
-API JWT token kullanır. Giriş sonrası token alın ve isteklerde Header'da gönderin:
-
-```
-Authorization: Bearer {token}
-```
-
-##  Veritabanı Şeması
-
-- **Kullanicilar** - Sistem kullanıcıları
-- **Kategoriler** - Ürün kategorileri
-- **Urunler** - Ürün katalog (satıcı başına benzersiz SKU)
-- **Sepetler** - Müşteri sepetleri
-- **Siparisler** - Sipariş başlıkları
-- **SiparisKalemleri** - Sipariş detayları
-
-## Hızlı Başlangıç
-
-1. Admin kullanıcısı oluşturun (veritabanında manuel)
-2. Satıcı olarak kayıt olun
-3. Ürün ekleyin (onay beklenir)
-4. Admin ürünü onaylayın
-5. Müşteri olarak katalogdan ürün satın alın
+## Notlar
+- Ödeme sistemi sahtedir, rastgele başarılı/başarısız döner
+- Satıcılar admin onayı olmadan ürün satamaz
+- Stok yetersizse satın alma reddedilir
