@@ -1,4 +1,4 @@
-# MiniPazar API
+# MiniPazar
 
 ASP.NET Core Web API ile 
 geliştirilmiş basit bir e-ticaret backend'i.
